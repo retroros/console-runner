@@ -164,7 +164,7 @@ public class ConsoleRunnerServer : Object {
             // need to notify the controlling terminal that this new
             // group is the foreground process group
             if (proc_pgrp > 0) {
-                Posix.signal (Posix.SIGTTOU, Posix.SIG_IGN);
+                Posix.signal (Posix.Signal.TTOU, Posix.SIG_IGN);
                 var ret = Posix.tcsetpgrp (Posix.STDIN_FILENO, proc_pgrp);
                 if (ret == -1) {
                     warning ("Failed to set terminal foreground process group: %s",

@@ -86,9 +86,9 @@ static void on_bus_name_appeared (DBusConnection connection, string name, string
         });
 
         // capture signals to send to the remote process
-        Unix.signal_add (Posix.SIGINT, () => on_unix_signal (Posix.SIGINT));
-        Unix.signal_add (Posix.SIGHUP, () => on_unix_signal (Posix.SIGHUP));
-        Unix.signal_add (Posix.SIGTERM, () => on_unix_signal (Posix.SIGTERM));
+        Unix.signal_add (Posix.Signal.INT, () => on_unix_signal (Posix.Signal.INT));
+        Unix.signal_add (Posix.Signal.HUP, () => on_unix_signal (Posix.Signal.HUP));
+        Unix.signal_add (Posix.Signal.TERM, () => on_unix_signal (Posix.Signal.TERM));
 
         // capture environment to send to the remote process
         var env = new HashTable<string, string> (str_hash, str_equal);
